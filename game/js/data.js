@@ -1,6 +1,6 @@
-// SALTWICK data: 36 harbours x 22 differences = 792, 11 kinds of change.
-export const HARBOURS = 36, PER = 22, OBJECTS = 22;
-export const KINDS = ['colour','missing','stripe','flipped','shrunk','swapped','extra dot','twin','tilted','faded','grown'];
+// SALTWICK data: 72 harbours x 22 differences = 1,584, 18 kinds of change.
+export const HARBOURS = 72, PER = 22, OBJECTS = 22;
+export const KINDS = ['colour','missing','stripe','flipped','shrunk','swapped','extra dot','twin','tilted','faded','grown','cracked','glowing','shifted','open','shadowed','ringed','patched'];
 // Four harbourmasters: one raised the tide. Found differences carry clues;
 // stamp the right harbourmaster before the harbour drowns.
 export const SUSPECTS = [
@@ -9,8 +9,9 @@ export const SUSPECTS = [
  {name:'JUNIPER',role:'tide-clerk',skin:'#f0c8a0',hat:'#4fb286',coat:'#3f6b4f'},
  {name:'OSKAR',role:'buoy-smith',skin:'#a96f47',hat:'#f2b134',coat:'#6e4a2c'},
 ];
-export const NAMES = ['Saltwick','Brine Steps','Gullmarket','Low Lantern Row','Crabgate','Mussel Yard','Tidepost','Ropewalk','Herring Quay','Saltmarsh','Buoy Lane','Net Loft','Oyster Stairs','Fogbell','Kelp Corner','Anchor Yard','Sailcloth Row','Prawn Market','Eel Bridge','Tarpaulin Quay','Cockle Steps','Whelk Row','Brinegate','Mast Yard','Saltpan','Gullroof','Tideclock','Rope End','Harbour Lights','Crab Pots','Mussel Stairs','Low Water','High Water','The Narrows','Saltwick Deep','Last Buoy'];
-const PAL = ['#b85c48','#d9a441','#5e8e72','#4e7d9e','#a85a72','#e8dcc0','#7a6a9e','#c98a6a','#5e9e94','#a84a52','#d9b45e','#6a7d94'];
+export const NAMES = ['Saltwick','Brine Steps','Gullmarket','Low Lantern Row','Crabgate','Mussel Yard','Tidepost','Ropewalk','Herring Quay','Saltmarsh','Buoy Lane','Net Loft','Oyster Stairs','Fogbell','Kelp Corner','Anchor Yard','Sailcloth Row','Prawn Market','Eel Bridge','Tarpaulin Quay','Cockle Steps','Whelk Row','Brinegate','Mast Yard','Saltpan','Gullroof','Tideclock','Rope End','Harbour Lights','Crab Pots','Mussel Stairs','Low Water','High Water','The Narrows','Saltwick Deep','Last Buoy','Dawn Market','Fishwives Row','Sail Loft Steps','Customs Quay','Pilchard Yard','Lamp Oil Lane','Breakwater','Coal Wharf','Tide Mill','Seawall Walk','Dredger Berth','Lifeboat Slip','Chandlery Row','Smokehouse','Gannet Rock','Ferry Steps','Salt Warehouse','Kittiwake Wall','Storm Gate','Rain Barrel Row','Night Watch','Lantern Stairs','Harbourmaster Yard','Wreck Buoy','Deep Channel','Outer Mole','Inner Basin','Last Lantern','Final Tide','Saltwick Crown','The Drowned Steps','Bell Buoy','Greywater','Ember Quay','The Long Quay'];
+// colours sampled from the gouache plates: brick, ochre, teal, slate, rose
+const PAL = ['#9e4f3d','#c08a3e','#4f7a66','#466b84','#8f5064','#d8c8a8','#655a86','#b07a5c','#4f857c','#8f4048','#c2a356','#5d6f84'];
 export function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 export const THINGS=['crate','barrel','buoy','pot','bottle','fish','boot','anchor','wheel','bell','gull','flag','lamp','rope','net','sign','cat','boat','shell','starfish','sail','oar','crab','lantern'];
 // Every object rests ON a named surface of the painted scene: roof ridge,
@@ -84,6 +85,13 @@ export function mutated(o,diff){
     case 'tilted': m.tilt=o.tilt+0.55; break;
     case 'faded': m.faded=true; break;
     case 'grown': m.s=o.s*1.45; break;
+    case 'cracked': m.cracked=true; break;
+    case 'glowing': m.glowing=true; break;
+    case 'shifted': m.x=o.x+0.022; m.y=o.y-0.012; break;
+    case 'open': m.open=true; break;
+    case 'shadowed': m.shadowed=true; break;
+    case 'ringed': m.ringed=true; break;
+    case 'patched': m.patched=true; break;
   }
   return m;
 }

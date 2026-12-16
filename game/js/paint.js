@@ -268,17 +268,20 @@ function crane(g,x,base,h){
   g.lineCap='butt';
 }
 export function tideY(y,h,tide){return y+h*(0.90-Math.min(22,tide)*0.0135)}
-// v10: hand-painted gouache plate (generated for this entry, compressed
-// local asset, offline). 36 harbours = crop/zoom/hue variants of the plate;
+// v13: hand-painted gouache plates (generated for this entry, compressed
+// local assets, offline). 72 harbours = 8 plates x 9 crop/zoom/hue variants;
 // canvas scene below stays as fallback until the image loads.
-export const plate=new Image();
-plate.src=new URL('../assets/harbour-plate.jpg',import.meta.url).href;
+const plateFiles=['harbour-plate.jpg','harbour-plate-dawn.jpg','harbour-plate-night.jpg','harbour-plate-storm.jpg','harbour-plate-festival.jpg','harbour-plate-snow.jpg','harbour-plate-sunset.jpg','harbour-plate-fog.jpg'];
+export const plates=plateFiles.map(()=>new Image()); // lazy: src set on first use
+export const plate=plates[0];
+function plateAt(i){const im=plates[i];if(!im.src)im.src=new URL('../assets/'+plateFiles[i],import.meta.url).href;return im}
 export function scene(g,x,y,w,h,hue,tide,idx=0){
+  const plate=plateAt(Math.min(7,(idx/9)|0));
   if(plate.complete&&plate.naturalWidth){
-    const PW=plate.naturalWidth,PH=plate.naturalHeight;
-    const zoom=0.84+(idx%5)*0.04;                 // 0.84..1.00 of plate height
+    const PW=plate.naturalWidth,PH=plate.naturalHeight,v=idx%9;
+    const zoom=0.80+(v%3)*0.07;                   // 9 crops per plate
     const ch=PH*zoom,cw=ch*w/h;
-    const cx=(PW-cw)*(0.12+0.76*(((idx*37)%10)/9)); // harbour walks the quay
+    const cx=(PW-cw)*(0.04+0.92*(v/8));           // harbour walks the quay
     const cy=(PH-ch)*0.92;                          // bottom-anchored: quay stays
     g.save();rr(g,x,y,w,h,14);g.clip();
     g.filter=`hue-rotate(${hue-30}deg) saturate(1.06) contrast(1.03)`;
@@ -507,14 +510,15 @@ export function tideOverlay(g,x,y,w,h,tide){
 export function glyph(g,o,px,py,unit){
   if(o.gone)return;
   const s=unit*o.s;g.save();
-  g.filter='saturate(.88) contrast(.96) blur(.4px)'; // sit IN the painting
+  g.filter='saturate(.60) contrast(.92) brightness(.94)';g.globalAlpha*=0.88; // sit IN the painting
+  g.shadowColor='rgba(20,12,28,.55)';g.shadowBlur=6;g.shadowOffsetY=3;
   g.translate(px,py);g.rotate(o.tilt||0);g.scale(o.flip||1,1);
   if(o.faded)g.globalAlpha=0.38;
   // soft contact shadow + warm rim: toy-piece feel, not flat icon
   g.fillStyle='rgba(10,6,30,.5)';g.beginPath();g.ellipse(s*0.14,s*0.6,s*0.66,s*0.19,0,0,7);g.fill();
   g.fillStyle='rgba(255,214,150,.16)';g.beginPath();g.ellipse(-s*0.1,s*0.52,s*0.5,s*0.13,0,0,7);g.fill();
   const c=o.c,c2=o.c2;
-  g.lineWidth=Math.max(1.4,s*0.055);g.strokeStyle='rgba(24,18,44,.72)';
+  g.lineWidth=Math.max(0.8,s*0.03);g.strokeStyle='rgba(36,24,32,.38)'; // no white outline
   const box=(bx,by,bw,bh,col)=>{g.fillStyle=col;rr(g,bx,by,bw,bh,5);g.fill();g.stroke();
     g.fillStyle='rgba(255,242,210,.30)';rr(g,bx,by,bw,bh*0.30,5);g.fill();
     g.fillStyle='rgba(12,10,40,.22)';g.fillRect(bx,by+bh*0.74,bw,bh*0.26)};
@@ -585,16 +589,27 @@ export function glyph(g,o,px,py,unit){
     case 'lantern': {const halo=g.createRadialGradient(0,0,2,0,0,s*1.2);halo.addColorStop(0,'rgba(255,214,140,.6)');halo.addColorStop(1,'rgba(255,214,140,0)');g.fillStyle=halo;g.fillRect(-s*1.2,-s*1.2,s*2.4,s*2.4);box(-s*.3,-s*.42,s*.6,s*.9,c);g.fillStyle='#ffe9a8';rr(g,-s*.2,-s*.3,s*.4,s*.66,6);g.fill();box(-s*.42,-s*.6,s*.84,s*.18,c2);g.strokeStyle=c2;g.lineWidth=s*.07;g.beginPath();g.arc(0,-s*.68,s*.18,Math.PI,0);g.stroke();break}
     default: box(-s*.45,-s*.45,s*.9,s*.9,c);
   }
-  if(o.stripe){g.fillStyle='#ffffff';g.fillRect(-s*.55,-s*.09,s*1.1,s*.18)}
-  if(o.dot){g.fillStyle='#ffffff';g.beginPath();g.arc(s*.34,-s*.4,s*.17,0,7);g.fill();g.stroke()}
+  if(o.stripe){g.fillStyle='#e8dcc0';g.fillRect(-s*.55,-s*.09,s*1.1,s*.18)}
+  if(o.dot){g.fillStyle='#e8dcc0';g.beginPath();g.arc(s*.34,-s*.4,s*.17,0,7);g.fill();g.stroke()}
+  if(o.cracked){g.strokeStyle='rgba(28,18,24,.85)';g.lineWidth=2;g.beginPath();
+    g.moveTo(-s*.3,-s*.55);g.lineTo(-s*.05,-s*.1);g.lineTo(-s*.28,s*.25);g.lineTo(s*.05,s*.58);g.stroke()}
+  if(o.glowing){const halo=g.createRadialGradient(0,0,2,0,0,s*1.35);
+    halo.addColorStop(0,'rgba(255,214,140,.65)');halo.addColorStop(1,'rgba(255,214,140,0)');
+    g.fillStyle=halo;g.fillRect(-s*1.35,-s*1.35,s*2.7,s*2.7)}
+  if(o.open){g.fillStyle='rgba(24,16,28,.9)';g.beginPath();g.ellipse(0,-s*.48,s*.42,s*.16,-0.35,0,7);g.fill()}
+  if(o.shadowed){g.fillStyle='rgba(16,14,40,.48)';g.beginPath();g.ellipse(s*.16,s*.08,s*.62,s*.55,0.3,0,7);g.fill()}
+  if(o.ringed){g.strokeStyle='#c08a3e';g.lineWidth=s*.1;g.beginPath();g.arc(0,0,s*.68,0,7);g.stroke()}
+  if(o.patched){g.fillStyle='#7a5a48';g.fillRect(-s*.34,-s*.3,s*.42,s*.42);
+    g.strokeStyle='rgba(232,220,192,.8)';g.lineWidth=1.6;g.setLineDash([4,3]);
+    g.strokeRect(-s*.34,-s*.3,s*.42,s*.42);g.setLineDash([])}
   g.restore();
   if(o.twin)glyph(g,{...o,twin:false,s:o.s*0.62},px+unit*0.85,py+unit*0.3,unit);
 }
 export function marker(g,x,y,n){
-  g.strokeStyle='rgba(255,210,62,.30)';g.lineWidth=5;g.beginPath();g.arc(x,y,30,0,7);g.stroke();
-  g.strokeStyle='#ffd23e';g.lineWidth=2.6;g.beginPath();g.arc(x,y,30,0,7);g.stroke();
-  g.fillStyle='#ffd23e';g.beginPath();g.arc(x+26,y-26,10,0,7);g.fill();
-  text(g,String(n),x+26,y-25,13,'#221a08','center',900);
+  g.strokeStyle='rgba(255,210,62,.22)';g.lineWidth=3.4;g.beginPath();g.arc(x,y,24,0,7);g.stroke();
+  g.strokeStyle='rgba(255,210,62,.92)';g.lineWidth=1.7;g.beginPath();g.arc(x,y,24,0,7);g.stroke();
+  g.fillStyle='#ffd23e';g.beginPath();g.arc(x+21,y-21,8.5,0,7);g.fill();
+  text(g,String(n),x+21,y-20,11,'#221a08','center',900);
 }
 export function loupe(g,x,y,label){
   g.fillStyle='rgba(180,240,255,.12)';g.beginPath();g.arc(x,y,46,0,7);g.fill();

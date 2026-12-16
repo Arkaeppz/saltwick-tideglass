@@ -9,8 +9,8 @@ Every difference you take raises the harbour tide; low rows drown first, so the
 order you take differences in is the game. Save the low ones before they go
 under, or chase the combo up high and let the crab pots drown.
 
-- 36 harbours × 22 differences = **792 differences**, 11 kinds of change
-- A hand-painted gouache harbour plate (local asset, runs offline); 36 harbours are crop/zoom/hue variants walking the quay, with 22 difference objects per panel resting on real surfaces — roof ridges, window sills, awnings, quay rows, the water; gold numbered markers, counter of still-dry finds
+- 72 harbours × 22 differences = **1,584 differences**, 18 kinds of change (colour, missing, stripe, flipped, shrunk, swapped, extra dot, twin, tilted, faded, grown, cracked, glowing, shifted, open, shadowed, ringed, patched)
+- Eight hand-painted gouache harbour plates — dusk, dawn market, night rain, storm, festival evening, snowy morning, sunset mudflat, fog dawn (local assets, runs offline); 72 harbours rotate the plates, 9 crop/zoom/hue variants each walking the quay, boss harbourmaster every 9th harbour (stamp +1000), with 22 difference objects per panel resting on real surfaces — roof ridges, window sills, awnings, quay rows, the water; gold numbered markers, counter of still-dry finds
 - Dilemma: take the buoy +90 now (loser: 3 crab pots drown −150) or wait for combo +140 each
 - **Name the tide-thief:** 9 differences per harbour carry clues pointing at
   one of four harbourmasters (Mabel, Tobias, Juniper, Oskar). Stamp the right
@@ -18,7 +18,7 @@ under, or chase the combo up high and let the crab pots drown.
 - **Bank or push:** a pot grows as you find — bank it safe, or push ×3 and
   raise the tide another step
 - Reading tools: ×1.9 twin lens on both panels, blink comparator, UV clue beam with glowing handprint
-- **Campaign:** map of all 36 harbours [M] with locks, cleared grades and scores; clearing unlocks the next; progress, best grades and achievements save in localStorage
+- **Campaign:** map of all 72 harbours [M] with locks, boss nodes, cleared grades and scores; clearing unlocks the next; progress, best grades and achievements save in localStorage
 - **Daily harbour** [D]: one seeded harbour per day, its own achievement
 - **Clue journal** [J]: per-harbourmaster clue tally and every clue found, before you stamp
 - **Hint ladder:** three rungs, −40 ringed area → −90 quarter + kind of change → −160 exact ring, surface and kind
