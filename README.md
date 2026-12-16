@@ -1,4 +1,4 @@
-# SALTWICK — The Harbour Drowns Upward
+# SALTWICK — Hand-Painted Gouache Harbour, The Harbour Drowns Upward
 
 [![make.fun · best-spot-the-difference-game-20261216-0400](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/Arkaeppz/saltwick-tideglass/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
@@ -10,12 +10,20 @@ order you take differences in is the game. Save the low ones before they go
 under, or chase the combo up high and let the crab pots drown.
 
 - 36 harbours × 22 differences = **792 differences**, 11 kinds of change
-- 48 harbour objects per panel, gold numbered markers, counter of still-dry finds
+- A hand-painted gouache harbour plate (local asset, runs offline); 36 harbours are crop/zoom/hue variants walking the quay, with 22 difference objects per panel resting on real surfaces — roof ridges, window sills, awnings, quay rows, the water; gold numbered markers, counter of still-dry finds
 - Dilemma: take the buoy +90 now (loser: 3 crab pots drown −150) or wait for combo +140 each
 - **Name the tide-thief:** 9 differences per harbour carry clues pointing at
   one of four harbourmasters (Mabel, Tobias, Juniper, Oskar). Stamp the right
   one for +500; a wrong stamp costs −200
 - **Bank or push:** a pot grows as you find — bank it safe, or push ×3 and
   raise the tide another step
-- Hint, ×1.9 twin lens, blink comparator, UV clue beam; STORY / TIMED / ZEN modes
+- Reading tools: ×1.9 twin lens on both panels, blink comparator, UV clue beam with glowing handprint
+- **Campaign:** map of all 36 harbours [M] with locks, cleared grades and scores; clearing unlocks the next; progress, best grades and achievements save in localStorage
+- **Daily harbour** [D]: one seeded harbour per day, its own achievement
+- **Clue journal** [J]: per-harbourmaster clue tally and every clue found, before you stamp
+- **Hint ladder:** three rungs, −40 ringed area → −90 quarter + kind of change → −160 exact ring, surface and kind
+- **Modes with real rules:** STORY normal; TIMED 180s with the tide rising on its own every 45s; ZEN no wrong-tap penalty, no combo decay
+- Wrong tap −60 and combo halves; combo also decays if you stall 10s between finds
+- **End-of-harbour grade:** accuracy, time, score and S/A/B grade, saved per harbour
+- 8 achievements (first clear, sharp eye, tide-thief caught, banker, daily, ten harbours, zen master, swift lantern)
 - Static files under `game/`, no network. Open `game/index.html` in Chrome.

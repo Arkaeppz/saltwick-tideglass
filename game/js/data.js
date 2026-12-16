@@ -1,5 +1,5 @@
 // SALTWICK data: 36 harbours x 22 differences = 792, 11 kinds of change.
-export const HARBOURS = 36, PER = 22, OBJECTS = 48;
+export const HARBOURS = 36, PER = 22, OBJECTS = 22;
 export const KINDS = ['colour','missing','stripe','flipped','shrunk','swapped','extra dot','twin','tilted','faded','grown'];
 // Four harbourmasters: one raised the tide. Found differences carry clues;
 // stamp the right harbourmaster before the harbour drowns.
@@ -10,31 +10,51 @@ export const SUSPECTS = [
  {name:'OSKAR',role:'buoy-smith',skin:'#a96f47',hat:'#f2b134',coat:'#6e4a2c'},
 ];
 export const NAMES = ['Saltwick','Brine Steps','Gullmarket','Low Lantern Row','Crabgate','Mussel Yard','Tidepost','Ropewalk','Herring Quay','Saltmarsh','Buoy Lane','Net Loft','Oyster Stairs','Fogbell','Kelp Corner','Anchor Yard','Sailcloth Row','Prawn Market','Eel Bridge','Tarpaulin Quay','Cockle Steps','Whelk Row','Brinegate','Mast Yard','Saltpan','Gullroof','Tideclock','Rope End','Harbour Lights','Crab Pots','Mussel Stairs','Low Water','High Water','The Narrows','Saltwick Deep','Last Buoy'];
-const PAL = ['#e4572e','#f2b134','#4fb286','#3e92cc','#c7519c','#f6f0e0','#8e6cc8','#e88ca0','#57c4ad','#d1495b','#f4d35e','#6a8eae'];
+const PAL = ['#b85c48','#d9a441','#5e8e72','#4e7d9e','#a85a72','#e8dcc0','#7a6a9e','#c98a6a','#5e9e94','#a84a52','#d9b45e','#6a7d94'];
 export function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
-const THINGS=['crate','barrel','buoy','pot','bottle','fish','boot','anchor','wheel','bell','hat','umbrella','key','flower','gull','flag','lamp','rope','net','sign','cat','boat','shell','star'];
-const ZONES=[
- {things:['gull','flag','star','lamp'],n:8,y:[0.10,0.30],s:[0.5,0.78],x:[0.05,0.94]},
- {things:['sign','flower','cat','umbrella','hat','bell','key','net'],n:16,y:[0.36,0.62],s:[0.68,1.0],x:[0.17,0.93]},
- {things:['crate','barrel','buoy','pot','bottle','fish','boot','anchor','wheel','rope','shell','boat'],n:24,y:[0.66,0.92],s:[0.9,1.5],x:[0.17,0.93]},
+export const THINGS=['crate','barrel','buoy','pot','bottle','fish','boot','anchor','wheel','bell','gull','flag','lamp','rope','net','sign','cat','boat','shell','starfish','sail','oar','crab','lantern'];
+// Every object rests ON a named surface of the painted scene: roof ridge,
+// window sill, awning line, house wall base, quay rows in perspective, or
+// the water. Nothing floats on a facade. y is the surface baseline the
+// object stands on; scale grows with depth toward the viewer.
+export const SURFACE_THINGS={
+ roof:['gull','flag','gull'],
+ sill:['lantern','bottle','lantern'],
+ awning:['lantern','sign','bell'],
+ wall:['sign','bell','wheel','anchor'],
+ quayBack:['crate','barrel','pot','rope','net'],
+ quayFront:['crate','barrel','pot','rope','oar','boot'],
+ water:['buoy','boat','buoy'],
+};
+const SLOTS=[
+ {surface:'roof',x:0.255,y:0.340,s:0.72},{surface:'roof',x:0.405,y:0.290,s:0.72},
+ {surface:'roof',x:0.555,y:0.360,s:0.72},{surface:'roof',x:0.705,y:0.310,s:0.72},
+ {surface:'roof',x:0.845,y:0.370,s:0.72},
+ {surface:'sill',x:0.225,y:0.525,s:0.78},{surface:'sill',x:0.520,y:0.505,s:0.78},
+ {surface:'sill',x:0.815,y:0.535,s:0.78},
+ {surface:'awning',x:0.330,y:0.620,s:0.85},{surface:'awning',x:0.635,y:0.605,s:0.85},
+ {surface:'awning',x:0.760,y:0.625,s:0.85},
+ {surface:'wall',x:0.195,y:0.702,s:0.95},{surface:'wall',x:0.470,y:0.702,s:0.95},
+ {surface:'wall',x:0.885,y:0.702,s:0.95},
+ {surface:'quayBack',x:0.260,y:0.748,s:1.02},{surface:'quayBack',x:0.430,y:0.753,s:1.05},
+ {surface:'quayBack',x:0.600,y:0.748,s:1.02},{surface:'quayBack',x:0.775,y:0.753,s:1.05},
+ {surface:'quayFront',x:0.215,y:0.868,s:1.45},{surface:'quayFront',x:0.385,y:0.888,s:1.55},
+ {surface:'quayFront',x:0.720,y:0.878,s:1.50},{surface:'quayFront',x:0.880,y:0.863,s:1.42},
+ {surface:'water',x:0.300,y:0.958,s:1.12},{surface:'water',x:0.565,y:0.968,s:1.18},
+ {surface:'water',x:0.800,y:0.953,s:1.10},
 ];
 export function makeScene(idx){
   const r=rng(977+idx*131);
-  const objs=[];
-  // objects live on real surfaces: sky / house fronts / quay foreground (depth scale by zone)
-  for(const z of ZONES){
-    let placed=0,guard=0;
-    while(placed<z.n&&guard++<6000){
-      const x=z.x[0]+r()*(z.x[1]-z.x[0]), y=z.y[0]+r()*(z.y[1]-z.y[0]);
-      if(objs.some(o=>Math.hypot((o.x-x)*1.18,o.y-y)<0.082))continue;
-      const depth=(y-z.y[0])/(z.y[1]-z.y[0]);
-      objs.push({id:objs.length,thing:z.things[(r()*z.things.length)|0],
-        x,y,s:(z.s[0]+depth*(z.s[1]-z.s[0]))*(0.88+r()*0.28),
-        c:PAL[(r()*PAL.length)|0], c2:PAL[(r()*PAL.length)|0], flip:r()<0.5?-1:1, tilt:(r()-0.5)*0.22});
-      placed++;
-    }
-  }
-  objs.sort((a,b)=>a.y-b.y); objs.forEach((o,i)=>o.id=i);
+  // 22 of the 25 anchored slots, seeded per harbour, drawn back-to-front
+  const slots=[...SLOTS].sort(()=>r()-0.5).slice(0,OBJECTS)
+    .sort((a,b)=>a.y-b.y||a.x-b.x);
+  const objs=slots.map((sl,i)=>{
+    const things=SURFACE_THINGS[sl.surface];
+    return {id:i,thing:things[(r()*things.length)|0],surface:sl.surface,
+      x:sl.x+(r()-0.5)*0.012,y:sl.y,s:sl.s*(0.94+r()*0.12),
+      c:PAL[(r()*PAL.length)|0],c2:PAL[(r()*PAL.length)|0],
+      flip:r()<0.5?-1:1,tilt:(r()-0.5)*0.07};
+  });
   const order=[...objs.keys()].sort(()=>r()-0.5);
   const culprit=(r()*4)|0;
   const others=[0,1,2,3].filter(i=>i!==culprit);
@@ -56,7 +76,9 @@ export function mutated(o,diff){
     case 'stripe': m.stripe=true; break;
     case 'flipped': m.flip=-o.flip; break;
     case 'shrunk': m.s=o.s*0.55; break;
-    case 'swapped': m.thing=THINGS[(THINGS.indexOf(o.thing)+7)%THINGS.length]; break;
+    case 'swapped': {const grp=SURFACE_THINGS[o.surface]||THINGS;
+      const alt=[...new Set(grp)].filter(t=>t!==o.thing);
+      m.thing=alt.length?alt[(alt.indexOf(o.thing)+1)%alt.length]:o.thing;break}
     case 'extra dot': m.dot=true; break;
     case 'twin': m.twin=true; break;
     case 'tilted': m.tilt=o.tilt+0.55; break;
