@@ -1,6 +1,8 @@
 # SALTWICK — The Harbour Drowns Upward
 
-[![Make.fun bounty](https://img.shields.io/badge/Make.fun-spot--the--difference-blue)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![make.fun · best-spot-the-difference-game-20261216-0400](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/Arkaeppz/saltwick-tideglass/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/Arkaeppz/saltwick-tideglass/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 
 A spot-the-difference game where finding is flooding: **1 FOUND = TIDE +1 STEP**.
 Every difference you take raises the harbour tide; low rows drown first, so the
